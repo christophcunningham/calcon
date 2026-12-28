@@ -90,8 +90,10 @@
 body{--soft:#b4b4ba;--w0:#1a1a1a;--w1:#2e2e2e;--w2:#3a3a3a;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--text);font-family:'Geist',system-ui,sans-serif;height:100dvh;overflow:hidden auto}
 body.theme-light{--soft:#4a4a4a;--w0:#c0c0bc;--w1:#d0d0cc;--w2:#dcdcd8;color-scheme:light}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+/* iOS blurs the top edge of pages that can scroll, so only very short windows may */
+@media(min-height:568px){html,body{overflow:hidden}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.app{max-width:480px;min-height:560px;height:100dvh;max-height:852px;margin:auto;padding:0 16px clamp(8px,calc((100dvh - 580px)*.28),76px);display:flex;flex-direction:column}
+.app{max-width:480px;min-height:560px;height:100dvh;max-height:852px;margin:auto;padding:clamp(4px,calc((100dvh - 580px)*.11),28px) 16px clamp(8px,calc((100dvh - 580px)*.28),76px);display:flex;flex-direction:column}
 .bar{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between}
 .name{font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.name span{opacity:.45}
 .dots{display:flex}
@@ -99,7 +101,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 .dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px #777}
 .dots .on i{outline:2px solid var(--mid);outline-offset:2px}
 .show{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;padding-bottom:4px}
-.expr{font-size:16px;color:var(--soft);min-height:22px;overflow-wrap:anywhere}
+.expr{font-size:16px;color:var(--soft);min-height:22px;max-height:66px;overflow:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:flex-end;flex:none}
 .res{background:none;border:0;color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sub{font-size:14px;line-height:20px;color:var(--accent);min-height:20px}
 /* a message takes the place of the line under the result, so nothing moves */
@@ -174,6 +176,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 </head>
 <body>
 <main class="app">
+  <!-- .app's top padding keeps this bar below the blur iOS draws under the status bar -->
   <div class="bar"><span class="name">Calc<span>*</span>on</span>
     <div class="dots"><button data-th="light" aria-label="Light theme"><i style="background:#fff"></i></button><button data-th="dark" aria-label="Dark theme"><i style="background:#0a0a0a"></i></button></div></div>
   <div id="calc" style="display:contents">
