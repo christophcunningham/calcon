@@ -34,12 +34,12 @@ A running total calculator that understands feet, inches and metric. Add up meas
 
 **Converter**
 - **Length** — inches or feet-inches ↔ mm, cm or m
-- **Pixels** — inches or cm ↔ pixels at adjustable PPI (tap for presets, hold to step by 1)
+- **Pixels** — width × height in inches, cm or pixels at adjustable PPI (tap for presets, hold to step by 1), with total size and megapixels
 - **Volume** — fl oz, cups or gallons ↔ ml or liters
 - **Weight** — oz or lb ↔ g or kg
 - **Temp** — °F ↔ °C, with air, reference, and cook presets
 - Spin a wheel, tap + / −, or tap a number to type it
-- **Swap** moves your number to the other side: 10 in → cm becomes 10 cm → in
+- **Swap** moves your number to the other side: 10 in → cm becomes 10 cm → in. On Pixels it trades width and height
 - **Use in calculator** drops the converted value into your sum
 
 Conversions are exact. **≈** means an inch fraction was rounded to the nearest 1/32".
@@ -47,7 +47,8 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 **Design**
 - Three color themes: Light, Gray (blueprint blue) and Dark
 - Remembers your theme, units and memory bank on your device
-- A single HTML file — no server, no framework
+- Opens with no signal — after one visit online, the app is saved on your device and updates itself when you're back in range
+- One HTML page, a font and a small offline helper — no framework, no build step
 - Responsive — full width on mobile, centered column on desktop
 
 ---
@@ -69,7 +70,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 | `-` | Plus or minus (Temp) |
 | `Backspace` | Delete last digit |
 | `Enter` | Done typing |
-| `S` | Swap sides |
+| `S` | Swap sides, or width and height on Pixels |
 | `Z` or `Esc` | Zero both wheels |
 
 ### Calculator
@@ -101,12 +102,15 @@ One of the best ways to use Calc\*on is straight from your iPhone home screen. I
 
 It'll sit on your home screen like any other app. Great for quick lookups on the job.
 
+Open it once from the home screen icon while you have signal. After that it works offline.
+
 ---
 
 ## Built with
 
 - Vanilla JS — no framework
-- [Geist](https://fonts.google.com/specimen/Geist) via Google Fonts
+- [Geist](https://fonts.google.com/specimen/Geist), bundled in `fonts/` under the SIL Open Font License
+- Service worker (`sw.js`) for offline use
 - SVG scroll wheels with physics-based ridge animation
 - Vibration API for haptic feedback on supported devices (Android Chrome)
 
