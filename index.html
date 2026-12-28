@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Calc*on</title>
 <link rel="apple-touch-icon" href="icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Geist';src:url(fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root {
     --bg:       #2a2a30;
@@ -181,8 +180,11 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
 .below{flex:1 1 auto;display:flex;flex-direction:column;padding:10px 0}
 .info{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;text-align:center;font-size:15px;line-height:1.7;user-select:text;-webkit-user-select:text}
 .info b{color:var(--accent);font-weight:500;font-size:13px;margin-right:6px}
-.ppi{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;color:var(--accent)}
-.ppi b{font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
+.ppi{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;color:var(--accent)}
+.ppi .sw{flex:0 1 153px;height:44px}
+.ppi .pm{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.size{text-align:center;font-size:17px;font-weight:600;margin-bottom:4px;user-select:text;-webkit-user-select:text}
+.ppi b{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}
 .presets{display:grid;gap:8px}
 .presets div{display:grid;grid-template-columns:38px repeat(4,minmax(0,1fr));gap:5px;align-items:center}
 .presets b{font-size:13px;font-weight:600;color:var(--accent)}
@@ -229,7 +231,9 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
         <button class="val" id="vr" title="Tap to type"></button></div>
     </div>
     <div class="below"><div id="info">
-      <div class="ppi pm" id="ppi"><button id="ppim" aria-label="Lower PPI">−</button><span><b id="ppiv"></b> PPI</span><button id="ppip" aria-label="Higher PPI">+</button></div>
+      <div class="ppi" id="ppi"><div class="sw" id="pxu"><button data-pxu="pin">IN</button><button data-pxu="pcm">CM</button><button data-pxu="px">PX</button></div>
+        <div class="pm"><button id="ppim" aria-label="Lower PPI">−</button><span><b id="ppiv"></b> PPI</span><button id="ppip" aria-label="Higher PPI">+</button></div></div>
+      <p class="size" id="size"></p>
       <div class="info" id="rows"></div><div class="presets" id="presets"></div><p class="tip" id="tip"></p></div><div class="pad" id="pad"></div></div>
     <div class="foot"><span></span><button class="fab" id="back" aria-label="Back to calculator"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="22" height="22" rx="4" stroke="currentColor" stroke-width="2"/><rect x="5" y="5" width="16" height="5" rx="1.5" fill="currentColor" opacity="0.4"/><rect x="5" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="11" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="17" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="5" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="11" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="17" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/></svg></button><button class="use" id="use">Use in calculator</button></div>
   </div>
@@ -248,7 +252,7 @@ const blank=()=>({parts:[],n:'',f:0,neg:false,fix:null});
 /* ══ STATE ══ */
 const S={
   theme:'dark',view:'calc',sys:'imp',tab:'length',ppi:300,mem:[],tipped:false,
-  units:{length:['in','cm'],px:['pin','px'],vol:['floz','ml'],wt:['lb','kg'],temp:['f','c']},
+  units:{length:['in','cm'],px:['pin','pin'],vol:['floz','ml'],wt:['lb','kg'],temp:['f','c']},
   // current sum: finished terms and operators, the entry being typed, and the last result
   terms:[],ops:[],e:blank(),done:false,fmt:0,err:'',past:'',prev:null,
 };
@@ -420,6 +424,7 @@ const line=(t,o,as)=>t.map((e,i)=>text(e,as[i])+(o[i]?' '+o[i]+' ':'')).join('')
 /* ══ CONVERTER ════════════════════════════════════════════
    Each tab keeps ONE exact value in a base unit (inches, ml, grams, °F).
    Both sides are only views of it, so nothing is lost to rounding.
+   Pixels is the exception: its sides are a width and a height, in one shared unit.
    k = base units per unit · st = step for [buttons, slow wheel, fast wheel]
 ═══════════════════════════════════════════════════════════ */
 const UN={
@@ -430,7 +435,7 @@ const UN={
   m:   {t:'M',k:U.m,st:[.01,.01,.1],p:3,s:' m'},
   pin: {t:'IN',k:1,st:[1/16,1,1],p:3,s:'"'},
   pcm: {t:'CM',k:U.cm,st:[.1,1,1],p:2,s:' cm'},
-  px:  {t:'PIXELS',get k(){return 1/S.ppi},st:[1,1,10],p:0,s:' px'},
+  px:  {t:'PX',get k(){return 1/S.ppi},st:[1,1,10],p:0,s:' px'},
   floz:{t:'FL OZ',k:29.5735295625,st:[.25,.25,1],p:2,s:' fl oz'},
   cup: {t:'CUP',k:236.5882365,st:[.25,.25,1],p:3,s:' cup'},
   gal: {t:'GAL',k:3785.411784,st:[.25,.25,1],p:3,s:' gal'},
@@ -444,21 +449,23 @@ const UN={
   c:   {t:'CELSIUS',k:1.8,o:32,st:[.1,.1,1],p:1,s:'°C'},
 };
 const TABS={
-  length:{t:'Length',l:['in','ftin'],r:['mm','cm','m'],v:0,def:['in','cm']},
-  px:    {t:'Pixels',l:['pin','pcm'],r:['px'],v:1,def:['pin','px']},
-  vol:   {t:'Volume',l:['floz','cup','gal'],r:['ml','l'],v:16*29.5735295625,def:['floz','ml']},
-  wt:    {t:'Weight',l:['oz','lb'],r:['g','kg'],v:453.59237,def:['lb','kg']},
-  temp:  {t:'Temp',l:['f'],r:['c'],v:32,zero:32,min:-459.67,def:['f','c']},
+  length:{t:'Length',l:['in','ftin'],r:['mm','cm','m'],v:0},
+  px:    {t:'Pixels',l:['pin','pcm','px'],r:['pin','pcm','px'],v:8},
+  vol:   {t:'Volume',l:['floz','cup','gal'],r:['ml','l'],v:16*29.5735295625},
+  wt:    {t:'Weight',l:['oz','lb'],r:['g','kg'],v:453.59237},
+  temp:  {t:'Temp',l:['f'],r:['c'],v:32,zero:32,min:-459.67},
 };
-const W={edit:'',side:'l',e:blank(),tip:'',sent:'',v:Object.fromEntries(Object.entries(TABS).map(([k,t])=>[k,t.v]))};
-const tab=()=>TABS[S.tab],unit=k=>UN[S.units[S.tab][k==='l'?0:1]];
+const W={h:10,edit:'',side:'l',e:blank(),tip:'',sent:'',v:Object.fromEntries(Object.entries(TABS).map(([k,t])=>[k,t.v]))};
+const tab=()=>TABS[S.tab],isPx=()=>S.tab==='px';
+const unitKey=k=>S.units[S.tab][k==='l'||isPx()?0:1],unit=k=>UN[unitKey(k)];
+const side=k=>isPx()&&k==='r'?W.h:W.v[S.tab]; // current value, in base units
 const from=(u,x)=>x*u.k+(u.o||0),to=(u,b)=>(b-(u.o||0))/u.k;
 const fmt=(u,b)=>u.f?u.f(b):num(to(u,b),u.p)+u.s;
-const setV=b=>{W.v[S.tab]=Math.max(tab().min??0,b)};
+const setV=(b,k=W.side)=>{b=Math.max(tab().min??0,b);if(isPx()&&k==='r')W.h=b;else W.v[S.tab]=b};
 
 // Move one side by n steps, landing on a clean step for that side's unit.
 function turn(k,n,speed){
-  const u=unit(k),st=u.st[speed],x=to(u,W.v[S.tab])/st;
+  const u=unit(k),st=u.st[speed],x=to(u,side(k))/st;
   // From an in-between value, step to the next clean mark and never past it.
   const at=Math.abs(x-Math.round(x))<1e-6?Math.round(x)+n:n>0?Math.floor(x)+n:Math.ceil(x)+n;
   W.edit='';W.side=k;setV(from(u,at*st));draw();
@@ -482,26 +489,26 @@ function typed(){
 function edit(k){W.edit=k;W.side=k;W.e=blank();S.tipped=true;draw()}
 function setTab(t){S.tab=t;W.edit='';W.side='l';W.tip='';draw()}
 function setPpi(p){
-  const px=to(UN.px,W.v.px);S.ppi=Math.max(1,Math.min(2400,p));
-  if(W.side==='r')W.v.px=px/S.ppi; // pixels were set last, so keep those fixed
+  const old=S.ppi;S.ppi=Math.max(1,Math.min(2400,p));
+  if(unitKey('l')==='px'){W.v.px*=old/S.ppi;W.h*=old/S.ppi} // working in pixels, so keep those fixed
   draw();
 }
 // The number you set last moves to the other side: 10 in = 25.4 cm becomes 10 cm = 3.94 in.
-// Swapping again puts it back.
+// Swapping again puts it back. On Pixels it trades width and height.
 function swap(){
-  if(S.tab==='px')return;
+  if(isPx()){[W.v.px,W.h]=[W.h,W.v.px];W.edit='';W.side='l';haptic(8);$('swap').classList.toggle('turned');return draw()}
   const n=to(unit(W.side),W.v[S.tab]);
   W.edit='';W.side=W.side==='l'?'r':'l';setV(from(unit(W.side),n));
   haptic(8);$('swap').classList.toggle('turned',W.side==='r');draw();
 }
-function zero(){W.edit='';setV(tab().zero||0);draw()}
+function zero(){W.edit='';if(isPx())W.h=0;setV(tab().zero||0,'l');draw()}
 
 const TBSP=14.78676478125,TSP=TBSP/3;
 function infoRows(){
   const v=W.v[S.tab],[l,r]=S.units[S.tab],half=u=>['Half',fmt(UN[u],v/2)],n=(k,p)=>num(v/k,p);
   const others=(list,cur)=>list.filter(u=>u!==cur).map(u=>[UN[u].t,n(UN[u].k,UN[u].p)]);
   if(S.tab==='length')return[[half(l),['Decimal',num(v,3)+'"'],l==='in'?['Feet',inches(v,1)]:['Inches',inches(v)]],[half(r),...others(['mm','cm','m'],r)]];
-  if(S.tab==='px')return[[['Fraction',inches(v)]],[l==='pin'?['CM',n(U.cm,2)]:['Inches',num(v,3)+'"']]];
+  if(isPx())return['l','r'].map(k=>{const x=side(k);return[['Inches','pin'],['CM','pcm'],['Pixels','px']].filter(a=>a[1]!==l).map(a=>[a[0],num(to(UN[a[1]],x),UN[a[1]].p)]).concat(l==='pcm'?[]:[['Fraction',inches(x)]])});
   if(S.tab==='vol')return[[half(l),['Tbsp',n(TBSP,1)],...[['FL OZ','floz',2],['Cup','cup',3]].filter(x=>x[1]!==l).map(x=>[x[0],n(UN[x[1]].k,x[2])]),['Pt',n(473.176473,3)],['Qt',n(946.352946,3)],...(l==='gal'?[]:[['Gal',n(UN.gal.k,3)]])],
     [half(r),['Tsp',n(TSP,2)],['Metric tbsp',n(15,2)],...others(['ml','l'],r)]];
   if(S.tab==='wt'){const oz=Math.round(v/UN.oz.k*100)/100;return[[half(l),...others(['oz','lb'],l),['Lb + oz',Math.floor(oz/16)+' lb '+num(oz%16)+' oz']],[half(r),...others(['g','kg'],r)]]}
@@ -509,21 +516,23 @@ function infoRows(){
 }
 
 function drawW(){
-  const v=W.v[S.tab];
   document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===S.tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   for(const k of['l','r']){
-    const list=tab()[k],cur=S.units[S.tab][k==='l'?0:1],u=UN[cur],on=W.edit===k,key=list.join()+cur,sw=$('sw'+k);
-    if(sw.dataset.key!==key){sw.dataset.key=key;sw.className=list.length>1?'sw':'lab';
-      if(list.length>1)sw.replaceChildren(...list.map(x=>{const b=document.createElement('button');b.textContent=UN[x].t;b.dataset.u=x;b.classList.toggle('on',x===cur);b.setAttribute('aria-pressed',x===cur);return b}));
-      else sw.textContent=u.t}
+    const list=tab()[k],cur=unitKey(k),v=side(k),u=UN[cur],on=W.edit===k,key=list.join()+cur,sw=$('sw'+k);
+    if(sw.dataset.key!==key){sw.dataset.key=key;const multi=list.length>1&&!isPx();sw.className=multi?'sw':'lab';
+      if(multi)sw.replaceChildren(...list.map(x=>{const b=document.createElement('button');b.textContent=UN[x].t;b.dataset.u=x;b.classList.toggle('on',x===cur);b.setAttribute('aria-pressed',x===cur);return b}));
+      else sw.textContent=isPx()?(k==='l'?'WIDTH':'HEIGHT'):u.t}
     const el=$('v'+k);
     el.textContent=on&&(!empty(W.e)||W.e.neg)?(typesFeet()?text(W.e,W.e.parts.length?null:'in'):(W.e.neg?'−':'')+(W.e.n||'0')+u.s):fmt(u,v);
     el.classList.toggle('on',on);
     el.style.fontSize=el.textContent.length>16?'16px':el.textContent.length>13?'19px':el.textContent.length>10?'22px':'26px';
   }
   $('info').hidden=!!W.edit;$('pad').hidden=!W.edit;
-  $('swap').style.visibility=S.tab==='px'?'hidden':'';$('ppi').hidden=S.tab!=='px';$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
+  $('ppi').hidden=!isPx();$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
+  document.querySelectorAll('[data-pxu]').forEach(b=>{const on=b.dataset.pxu===S.units.px[0];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('rows').innerHTML=infoRows().map(c=>`<div>${c.map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}</div>`).join('');
+  const pw=Math.round(to(UN.px,W.v.px)),ph=Math.round(to(UN.px,W.h));
+  $('size').hidden=!isPx();$('size').textContent=`${num(pw,0)} × ${num(ph,0)} px · ${num(pw*ph/1e6,1)} MP`;
   $('tip').textContent=W.tip||(S.tipped?'':'Tap either number to type it');
   if(W.edit){
     const ft=typesFeet(),key=ft?'ft':tab().min!=null?'neg':'';
@@ -549,7 +558,7 @@ function toWheels(){
 }
 function toCalc(){S.view='calc';W.edit='';draw()}
 function useInCalc(){
-  const len=S.tab==='length'||S.tab==='px',v=W.v[S.tab];
+  const len=S.tab==='length'||S.tab==='px',v=side(W.side);
   if(S.done)fresh();S.err='';
   S.e={...blank(),fix:len?{v,d:1}:{v:to(unit(W.side),v),d:0}};
   W.sent=JSON.stringify(live().r);
@@ -582,7 +591,7 @@ function makeWheel(k){
   function roll(px,speed){
     const d=px*(S.tab==='px'?.25:.5);off+=d;sub+=d;
     const n=Math.trunc(sub/RS);
-    if(n){sub-=n*RS;haptic(5);turn(k,-n,speed>FAST_VEL?2:1);wheels[k==='l'?'r':'l'].nudge(n*4)}
+    if(n){sub-=n*RS;haptic(5);turn(k,-n,speed>FAST_VEL?2:1);if(!isPx())wheels[k==='l'?'r':'l'].nudge(n*4)}
     paint();
   }
   el.onpointerdown=e=>{cancelAnimationFrame(raf);el.setPointerCapture(e.pointerId);y=e.clientY;t=e.timeStamp;vel=0;sub=0;scroll=0};
@@ -593,7 +602,7 @@ function makeWheel(k){
     const fast=Math.abs(vel)>FAST_VEL,home=S.tab;
     (function coast(){
       if(S.tab!==home||S.view!=='conv')return;
-      if(Math.abs(vel)<.04){if(fast){const u=unit(k),s=u.st[2];setV(from(u,Math.round(to(u,W.v[S.tab])/s)*s));draw()}return}
+      if(Math.abs(vel)<.04){if(fast){const u=unit(k),s=u.st[2];setV(from(u,Math.round(to(u,side(k))/s)*s),k);draw()}return}
       roll(vel*16,Math.abs(vel));vel*=.86;raf=requestAnimationFrame(coast);
     })();
   };
@@ -701,6 +710,7 @@ for(const k of['l','r']){
     draw()};
 }
 document.querySelectorAll('[data-pm]').forEach(b=>hold(b,()=>turn(b.dataset.pm[0],+b.dataset.pm.slice(1),0)));
+$('pxu').onclick=e=>{const u=e.target.dataset.pxu;if(u){S.units.px=[u,u];draw()}};
 const PPI=[72,96,100,150,180,200,240,300,360,400,600];
 hold($('ppim'),()=>setPpi(PPI.filter(p=>p<S.ppi).pop()??S.ppi-1),()=>setPpi(S.ppi-1));
 hold($('ppip'),()=>setPpi(PPI.find(p=>p>S.ppi)??S.ppi+1),()=>setPpi(S.ppi+1));
@@ -749,6 +759,9 @@ addEventListener('keydown',e=>{
 
 load();
 draw();
+
+// Keep a copy on this device so the app opens with no signal (see sw.js)
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch{}
 })();
 </script>
 </body>
