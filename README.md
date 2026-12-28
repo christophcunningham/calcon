@@ -60,7 +60,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 ### Anywhere
 | Key | Action |
 |-----|--------|
-| `C` | Toggle between Calculator and Converter |
+| `Shift + C` | Toggle between Calculator and Converter |
 | `W` | Cycle themes: Light, Gray, Dark |
 | `,` or `?` | Open or close Settings (`Esc` also closes it) |
 | `Cmd/Ctrl + C` | Copy the result, or the side you used last |
@@ -83,7 +83,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 | `I` / `M` | Switch to Imperial / Metric |
 | `R` | Recall the last result; press again for older ones |
 | `Backspace` or `Delete` | Delete last digit |
-| `Z` or `Esc` | Clear all (memory is kept) |
+| `C`, `Z` or `Esc` | Clear all (memory is kept) |
 
 ### Converter
 | Key | Action |
@@ -99,7 +99,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 | `S` | Swap sides, or width and height on Pixels |
 | `Enter` | Finish typing; press again to use it in the calculator |
 | `Backspace` | Delete last digit |
-| `Z` or `Esc` | Zero both wheels |
+| `C`, `Z` or `Esc` | Zero both wheels |
 
 ---
 

@@ -811,12 +811,12 @@ document.addEventListener('click',e=>{if(e.detail)document.activeElement?.blur?.
 
 /* ══ KEYBOARD — the README has the same list ══ */
 const HELP=[
-  ['Anywhere',[['C','Calculator or converter'],['W','Next theme'],[', ?','Settings'],['Ctrl/⌘+C','Copy the number']]],
+  ['Anywhere',[['Shift C','Calculator or converter'],['W','Next theme'],[', ?','Settings'],['Ctrl/⌘ C','Copy the number']]],
   ['Calculator',[['0–9 .','Numbers'],['+ =','Plus'],['-','Minus'],['X *','Multiply'],['/','Divide'],['%','Percent'],['Enter','Equals'],
     ["' \"",'Feet, inches'],['U','Add a unit; press again for the next one'],['[ ]','Fraction down or up 1/32'],['F','Change how the result is shown'],['A','Make it an area, when offered'],
-    ['I M','Imperial, metric'],['R','Recall the last result; press again for older ones'],['Backspace','Delete last digit'],['Z Esc','Clear all, keeping memory']]],
+    ['I M','Imperial, metric'],['R','Recall the last result; press again for older ones'],['Backspace','Delete last digit'],['C Z Esc','Clear all, keeping memory']]],
   ['Converter',[['← →','Previous or next tab'],['↑ ↓','Turn the wheel you used last'],['Shift ↑ ↓','Turn it in bigger steps'],['L R','Type into the left or right side'],['0–9 .','Type into the side you used last'],
-    ["' \"",'Feet, inches (Length)'],['-','Plus or minus (Temp)'],['U','Next unit for that side'],['[ ]','PPI down or up (Pixels)'],['S','Swap'],['Enter','Finish typing; press again to use it in the calculator'],['Backspace','Delete last digit'],['Z Esc','Zero']]],
+    ["' \"",'Feet, inches (Length)'],['-','Plus or minus (Temp)'],['U','Next unit for that side'],['[ ]','PPI down or up (Pixels)'],['S','Swap'],['Enter','Finish typing; press again to use it in the calculator'],['Backspace','Delete last digit'],['C Z Esc','Zero']]],
   ['Settings',[['Esc','Close']]],
 ];
 $('keylist').innerHTML=HELP.map(([t,l])=>`<h2>${t}</h2><dl>${l.map(([k,d])=>`<dt>${k.split(' ').map(x=>`<kbd>${x}</kbd>`).join('')}</dt><dd>${d}</dd>`).join('')}</dl>`).join('');
@@ -839,11 +839,11 @@ addEventListener('keydown',e=>{
   if(low==='w'){S.theme=THEMES[(THEMES.indexOf(S.theme)+1)%3];draw()}
   else if(k===','||k==='?')settings();
   else if(S.view==='set'){if(k==='Escape')settings();else hit=false}
-  else if(low==='c')conv?toCalc():toWheels();
+  else if(low==='c'&&e.shiftKey)conv?toCalc():toWheels();
   else if(conv){
     const x=/^[\d.]$/.test(k)?k:{Backspace:'back',Delete:'back',"'":'ft','"':'in','-':'neg'}[k];
     if(k==='ArrowRight'||k==='ArrowLeft'){const t=Object.keys(TABS);setTab(t[(t.indexOf(S.tab)+(k==='ArrowRight'?1:t.length-1))%t.length])}
-    else if(low==='z'||k==='Escape')zero();
+    else if(low==='c'||low==='z'||k==='Escape')zero();
     else if(low==='s')swap();
     else if(k==='Enter'&&!onButton)W.edit?wkey('done'):useInCalc();
     else if(k==='ArrowUp'||k==='ArrowDown')turn(W.side,k==='ArrowUp'?1:-1,e.shiftKey?2:0);
@@ -858,7 +858,7 @@ addEventListener('keydown',e=>{
     else if(op)act('op',op);
     else if(k==='Enter'&&!onButton)act('eq');
     else if(k==='Backspace'||k==='Delete')act('back');
-    else if(low==='z'||k==='Escape')act('clear');
+    else if(low==='c'||low==='z'||k==='Escape')act('clear');
     else if(k==='%')act('pct');
     else if(k==="'"||k==='"')act('unit',k==="'"?'ft':'in');
     else if(low==='i'||low==='m')setSys(low==='i'?'imp':'met');
