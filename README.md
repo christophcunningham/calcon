@@ -38,6 +38,7 @@ A running total calculator that understands feet, inches and metric. Add up meas
 - **Weight** — oz or lb ↔ g or kg
 - **Temp** — °F ↔ °C, with air, reference, and cook presets
 - Spin a wheel, tap + / −, or tap a number to type it
+- **Swap** moves your number to the other side: 10 in → cm becomes 10 cm → in
 - **Use in calculator** drops the converted value into your sum
 
 Conversions are exact. **≈** means an inch fraction was rounded to the nearest 1/32".
@@ -67,6 +68,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 | `-` | Plus or minus (Temp) |
 | `Backspace` | Delete last digit |
 | `Enter` | Done typing |
+| `S` | Swap sides |
 | `Z` or `Esc` | Zero both wheels |
 
 ### Calculator

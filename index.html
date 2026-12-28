@@ -91,20 +91,21 @@ body{--soft:#b4b4ba;--w0:#1a1a1a;--w1:#2e2e2e;--w2:#3a3a3a;user-select:none;-web
 body.theme-light{--soft:#4a4a4a;--w0:#c0c0bc;--w1:#d0d0cc;--w2:#dcdcd8;color-scheme:light}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.app{max-width:480px;min-height:560px;height:100dvh;max-height:852px;margin:auto;padding:0 16px 12px;display:flex;flex-direction:column}
+.app{max-width:480px;min-height:560px;height:100dvh;max-height:852px;margin:auto;padding:0 16px clamp(8px,calc((100dvh - 580px)*.28),76px);display:flex;flex-direction:column}
 .bar{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between}
 .name{font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.name span{opacity:.45}
 .dots{display:flex}
 .dots button{width:40px;height:44px;background:none;border:0;display:grid;place-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px #777}
 .dots .on i{outline:2px solid var(--mid);outline-offset:2px}
-.show{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;padding-bottom:8px}
+.show{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;padding-bottom:4px}
 .expr{font-size:16px;color:var(--soft);min-height:22px;overflow-wrap:anywhere}
-.res{background:none;border:0;color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;min-height:58px;white-space:nowrap}
-.sub{font-size:14px;color:var(--accent);min-height:20px}
-.msg{font-size:14px;min-height:24px;color:var(--soft)}
+.res{background:none;border:0;color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{font-size:14px;line-height:20px;color:var(--accent);min-height:20px}
+/* a message takes the place of the line under the result, so nothing moves */
+.msg{font-size:14px;line-height:20px;color:var(--soft)}
 .msg.bad{color:#ff9478}.theme-light .msg.bad{color:#a32c10}
-.msg button{background:none;border:0;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.msg button{background:none;border:0;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0;line-height:20px}
 .mem{flex:none;display:flex;gap:6px;overflow-x:auto;height:40px;align-items:center;scrollbar-width:none}
 .mem button{flex:none;height:34px;border:0;border-radius:8px;padding:0 11px;background:var(--surface);color:var(--text);font-size:13px;font-weight:600}
 .mem .x{background:none;color:var(--soft);font-size:18px;padding:0 8px}
@@ -126,7 +127,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 .tr i{position:absolute;top:50%;width:1px;height:12px;background:var(--mid);transform:translate(-50%,-50%);opacity:.6}
 .tr i.q{width:2px;height:18px;background:var(--accent);opacity:1}.tr i.h{height:24px}
 .th{position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:var(--frac-thumb,#d8d8d8);transform:translate(-50%,-50%);box-shadow:0 2px 8px #0005}
-.fab{flex:none;width:52px;height:48px;border:0;border-radius:14px;background:var(--text);color:var(--bg);opacity:.85;font-size:22px;margin:4px auto 0}
+.fab{flex:none;width:52px;height:48px;border:0;border-radius:14px;background:var(--text);color:var(--bg);opacity:.85;font-size:22px;line-height:1;margin:4px auto 0;padding:0;display:grid;place-items:center}
+.fab svg{display:block}
 [hidden]{display:none!important}
 .tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--border)}
 .tabs button{height:42px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft);font-size:13px;font-weight:600}
@@ -143,11 +145,14 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 .wh{width:85px;height:var(--wh,160px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .wh:active{cursor:grabbing}
 .wh svg{display:block;width:100%;height:100%}
-.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-top:54px;color:var(--soft)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:calc(var(--wh,160px)/2 + 5px)}
 .mid button{height:44px;width:52px;border:1px solid var(--mid);border-radius:8px;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:0}
+#swap{border-color:var(--accent);color:var(--accent);display:grid;place-items:center;transition:transform .2s}
+#swap.turned{transform:rotate(180deg)}
+.mid button:active{background:var(--accent);color:var(--bg)}
 .val{width:100%;min-height:48px;margin-top:8px;background:none;border:0;border-bottom:2px dashed var(--mid);color:var(--text);font-weight:700;font-size:26px;letter-spacing:-.02em;white-space:nowrap;padding:0}
 .val.on{border-bottom:2px solid var(--accent);color:var(--accent)}
-.below{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:8px 0}
+.below{flex:1 1 auto;display:flex;flex-direction:column;padding:10px 0}
 .info{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;text-align:center;font-size:15px;line-height:1.7;user-select:text;-webkit-user-select:text}
 .info b{color:var(--accent);font-weight:500;font-size:13px;margin-right:6px}
 .ppi{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;color:var(--accent)}
@@ -163,9 +168,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 .foot{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .foot .fab{margin-top:4px}
 .use{justify-self:end;height:44px;background:none;border:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0}
-@media(max-height:700px){.sides{--wh:118px;margin-top:8px}.wr{margin-top:8px}.val{margin-top:4px;min-height:44px}.below{padding:6px 0}.app{padding-bottom:6px}.bar{height:44px}.units>button,.sw{height:42px}.calc-keys{gap:6px}.frac{margin-top:6px;padding-top:0}.fab{height:42px}}
+@media(max-height:700px){.sides{--wh:118px;margin-top:8px}.wr{margin-top:8px}.val{margin-top:4px;min-height:44px}.below{padding:6px 0}.bar{height:44px}.units>button,.sw{height:42px}.calc-keys{gap:6px}.frac{margin-top:6px;padding-top:0}.fab{height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-height:800px){.app{padding-bottom:32px}}
 </style>
 </head>
 <body>
@@ -192,7 +196,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
       <div class="side"><div id="swl"></div>
         <div class="wr"><div class="pm"><button data-pm="l1" aria-label="Left side up">+</button><button data-pm="l-1" aria-label="Left side down">−</button></div><div class="wh" id="wl"></div></div>
         <button class="val" id="vl" title="Tap to type"></button></div>
-      <div class="mid">=<button id="zero">ZERO</button></div>
+      <div class="mid"><button id="swap" aria-label="Swap sides"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg></button><button id="zero">ZERO</button></div>
       <div class="side"><div id="swr"></div>
         <div class="wr"><div class="pm"><button data-pm="r1" aria-label="Right side up">+</button><button data-pm="r-1" aria-label="Right side down">−</button></div><div class="wh" id="wr"></div></div>
         <button class="val" id="vr" title="Tap to type"></button></div>
@@ -455,6 +459,14 @@ function setPpi(p){
   if(W.side==='r')W.v.px=px/S.ppi; // pixels were set last, so keep those fixed
   draw();
 }
+// The number you set last moves to the other side: 10 in = 25.4 cm becomes 10 cm = 3.94 in.
+// Swapping again puts it back.
+function swap(){
+  if(S.tab==='px')return;
+  const n=to(unit(W.side),W.v[S.tab]);
+  W.edit='';W.side=W.side==='l'?'r':'l';setV(from(unit(W.side),n));
+  haptic(8);$('swap').classList.toggle('turned',W.side==='r');draw();
+}
 function zero(){W.edit='';setV(tab().zero||0);draw()}
 
 const TBSP=14.78676478125,TSP=TBSP/3;
@@ -483,7 +495,7 @@ function drawW(){
     el.style.fontSize=el.textContent.length>16?'16px':el.textContent.length>13?'19px':el.textContent.length>10?'22px':'26px';
   }
   $('info').hidden=!!W.edit;$('pad').hidden=!W.edit;
-  $('ppi').hidden=S.tab!=='px';$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
+  $('swap').style.visibility=S.tab==='px'?'hidden':'';$('ppi').hidden=S.tab!=='px';$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
   $('rows').innerHTML=infoRows().map(c=>`<div>${c.map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}</div>`).join('');
   $('tip').textContent=W.tip||(S.tipped?'':'Tap either number to type it');
   if(W.edit){
@@ -569,7 +581,7 @@ function makeWheel(k){
 /* ══ DRAWING ══ */
 let memKey='';
 function drawMem(){
-  const key=S.sys+JSON.stringify(S.mem),M=$('mem');if(key===memKey)return;memKey=key;M.replaceChildren();
+  const key=S.sys+JSON.stringify(S.mem),M=$('mem');if(key===memKey)return;memKey=key;M.replaceChildren();M.hidden=!S.mem.length;
   if(S.mem.length){const x=document.createElement('button');x.className='x';x.textContent='×';x.ariaLabel='Clear memory';x.onclick=()=>{S.mem=[];draw()};M.append(x)}
   S.mem.forEach(v=>{const b=document.createElement('button');b.textContent=show(v);b.onclick=()=>{if(S.done)fresh();S.err='';S.e={...blank(),fix:{...v}};draw()};M.append(b)});
 }
@@ -590,6 +602,7 @@ function draw(){
   if(S.done&&S.prev&&S.prev.scale!=null&&!S.err){
     const t=S.prev.t[S.prev.scale],b=document.createElement('button');
     b.textContent=`${text(t)} had no unit. Make this an area?`;b.onclick=()=>act('square');m.append(b)}
+  m.hidden=!m.textContent;$('sub').hidden=!m.hidden;
   drawMem();
   [0,1,2].forEach(i=>{const u=KEYS[S.sys][i];$('u'+i).hidden=!u;$('u'+i).textContent=(u||'').toUpperCase()});
   $('units').classList.toggle('two',S.sys==='imp');
@@ -638,7 +651,7 @@ const setSys=s=>{S.sys=s;S.fmt=0;S.err='';draw()};
 document.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>setSys(b.dataset.sys));
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;draw()});
 $('res').onclick=()=>{S.fmt++;draw()};
-$('fab').onclick=toWheels;$('back').onclick=toCalc;$('use').onclick=useInCalc;$('zero').onclick=zero;
+$('fab').onclick=toWheels;$('back').onclick=toCalc;$('use').onclick=useInCalc;$('zero').onclick=zero;$('swap').onclick=swap;
 
 // Fraction slider
 const tr=$('tr');
@@ -688,6 +701,7 @@ addEventListener('keydown',e=>{
     const x=/^[\d.]$/.test(k)?k:{Backspace:'back',Delete:'back',"'":'ft','"':'in','-':'neg'}[k];
     if(k==='ArrowRight'||k==='ArrowLeft'){const t=Object.keys(TABS);setTab(t[(t.indexOf(S.tab)+(k==='ArrowRight'?1:t.length-1))%t.length])}
     else if(low==='z'||k==='Escape')zero();
+    else if(low==='s')swap();
     else if(k==='Enter'&&W.edit&&!onButton)wkey('done');
     else if(x){if(!W.edit)edit(W.side);wkey(x)}
     else hit=false;
