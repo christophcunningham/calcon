@@ -1,6 +1,6 @@
 # CALC\*ON
 
-A Sumlock-style running total calculator with fraction input and memory recall. The converter runs on two scroll wheels — tactile and intuitive on mobile, with hotkeys and keyboard input for desktop.
+A running total calculator that understands feet, inches and metric. Add up measurements, get square footage, and convert as you go. The converter runs on two scroll wheels, or tap a number and type it.
 
 ---
 
@@ -10,32 +10,43 @@ A Sumlock-style running total calculator with fraction input and memory recall. 
 </p>
 
 <p align="center">
-  <img src="assets/length.PNG" width="22%" />
-  <img src="assets/pixels.PNG" width="22%" />
-  <img src="assets/vol-weight.PNG" width="22%" />
-  <img src="assets/temp.PNG" width="22%" />
+  <img src="assets/length.PNG" width="18%" />
+  <img src="assets/pixels.PNG" width="18%" />
+  <img src="assets/volume.PNG" width="18%" />
+  <img src="assets/weight.PNG" width="18%" />
+  <img src="assets/temp.PNG" width="18%" />
 </p>
 
 ---
 
 ## Features
 
-**Converter**
-- **Length** — inches ↔ centimeters, with fraction, half, and feet sub-info
-- **Pixels** — inches or cm ↔ pixels at adjustable PPI (72–600)
-- **Vol/Weight** — oz/lb ↔ ml/kg, with tablespoon, cup, pint, quart, gallon, and metric equivalents
-- **Temp** — °F ↔ °C, with air, reference, and cook presets
-
 **Calculator**
-- Standard arithmetic with a fraction slider (1/32 increments)
-- Memory bank — stores up to 8 values, tap to recall
-- **SET IMPERIAL** / **SET METRIC** — sends calculator result directly to the converter
+- **Units** — `12 FT 6 IN + 3 FT 8 IN`, or mix systems: `8 FT + 30 CM`
+- **Area and volume** — `12 FT 6 IN × 10 FT` gives 125 sq ft; multiply by a height for cubic feet
+- **Adding rooms** — `12 FT × 10 FT + 8 FT × 5 FT` gives 160 sq ft
+- **IMP / MET** — converts the result in place, with the other system always shown underneath
+- **Tap the result** to change its format: 194 1/2" → 16' 2 1/2" → 16.21 ft
+- Fraction slider in 1/32" steps, which also adds to a finished result
+- Memory bank — the last 8 results, with their units; tap to recall
+- Plain numbers work like any running total calculator, left to right
+
+**Converter**
+- **Length** — inches or feet-inches ↔ mm, cm or m
+- **Pixels** — inches or cm ↔ pixels at adjustable PPI (tap for presets, hold to step by 1)
+- **Volume** — fl oz, cups or gallons ↔ ml or liters
+- **Weight** — oz or lb ↔ g or kg
+- **Temp** — °F ↔ °C, with air, reference, and cook presets
+- Spin a wheel, tap + / −, or tap a number to type it
+- **Use in calculator** drops the converted value into your sum
+
+Conversions are exact. **≈** means an inch fraction was rounded to the nearest 1/32".
 
 **Design**
 - Light and Dark color modes
-- Fully self-contained single HTML file — no server, no dependencies at runtime
-- Works offline once loaded
-- Responsive — full width on mobile, 55% centered column on desktop
+- Remembers your theme, units and memory bank on your device
+- A single HTML file — no server, no framework
+- Responsive — full width on mobile, centered column on desktop
 
 ---
 
@@ -45,31 +56,33 @@ A Sumlock-style running total calculator with fraction input and memory recall. 
 | Key | Action |
 |-----|--------|
 | `C` | Toggle between Calculator and Converter |
-| `W` | Cycle color themes (Light → Dark) |
+| `W` | Switch between Light and Dark |
 
-### Converter (calculator closed)
+### Converter
 | Key | Action |
 |-----|--------|
-| `→` | Next converter mode |
-| `←` | Previous converter mode |
-| `0–9` | Type digits into left wheel |
-| `Backspace` | Remove last digit from left wheel |
-| `Z` | Zero both wheels |
+| `→` / `←` | Next / previous converter |
+| `0–9`, `.` | Type into the side you used last |
+| `'` / `"` | Feet / inches (Length) |
+| `-` | Plus or minus (Temp) |
+| `Backspace` | Delete last digit |
+| `Enter` | Done typing |
+| `Z` or `Esc` | Zero both wheels |
 
 ### Calculator
 | Key | Action |
 |-----|--------|
 | `0–9`, `.` | Number input |
+| `'` / `"` | Feet / inches |
 | `-` | Minus |
 | `=` or `+` | Plus |
 | `X` or `*` | Multiply |
 | `/` | Divide |
 | `Enter` | Equals |
 | `Backspace` or `Delete` | Delete last digit |
-| `Z` | Clear everything |
+| `Z` or `Esc` | Clear all (memory is kept) |
 | `%` | Percent |
-| `M` | Set Metric → switch to converter |
-| `I` | Set Imperial → switch to converter |
+| `I` / `M` | Switch to Imperial / Metric |
 | `Cmd/Ctrl + C` | Copy current result |
 
 ---
