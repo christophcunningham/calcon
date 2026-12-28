@@ -145,8 +145,11 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
 .wh{width:85px;height:var(--wh,160px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .wh:active{cursor:grabbing}
 .wh svg{display:block;width:100%;height:100%}
-.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-top:54px;color:var(--soft)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:calc(var(--wh,160px)/2 + 5px)}
 .mid button{height:44px;width:52px;border:1px solid var(--mid);border-radius:8px;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:0}
+#swap{border-color:var(--accent);color:var(--accent);display:grid;place-items:center;transition:transform .2s}
+#swap.turned{transform:rotate(180deg)}
+.mid button:active{background:var(--accent);color:var(--bg)}
 .val{width:100%;min-height:48px;margin-top:8px;background:none;border:0;border-bottom:2px dashed var(--mid);color:var(--text);font-weight:700;font-size:26px;letter-spacing:-.02em;white-space:nowrap;padding:0}
 .val.on{border-bottom:2px solid var(--accent);color:var(--accent)}
 .below{flex:1 1 auto;display:flex;flex-direction:column;padding:10px 0}
@@ -193,7 +196,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointe
       <div class="side"><div id="swl"></div>
         <div class="wr"><div class="pm"><button data-pm="l1" aria-label="Left side up">+</button><button data-pm="l-1" aria-label="Left side down">−</button></div><div class="wh" id="wl"></div></div>
         <button class="val" id="vl" title="Tap to type"></button></div>
-      <div class="mid">=<button id="zero">ZERO</button></div>
+      <div class="mid"><button id="swap" aria-label="Swap sides"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg></button><button id="zero">ZERO</button></div>
       <div class="side"><div id="swr"></div>
         <div class="wr"><div class="pm"><button data-pm="r1" aria-label="Right side up">+</button><button data-pm="r-1" aria-label="Right side down">−</button></div><div class="wh" id="wr"></div></div>
         <button class="val" id="vr" title="Tap to type"></button></div>
@@ -456,6 +459,14 @@ function setPpi(p){
   if(W.side==='r')W.v.px=px/S.ppi; // pixels were set last, so keep those fixed
   draw();
 }
+// The number you set last moves to the other side: 10 in = 25.4 cm becomes 10 cm = 3.94 in.
+// Swapping again puts it back.
+function swap(){
+  if(S.tab==='px')return;
+  const n=to(unit(W.side),W.v[S.tab]);
+  W.edit='';W.side=W.side==='l'?'r':'l';setV(from(unit(W.side),n));
+  haptic(8);$('swap').classList.toggle('turned',W.side==='r');draw();
+}
 function zero(){W.edit='';setV(tab().zero||0);draw()}
 
 const TBSP=14.78676478125,TSP=TBSP/3;
@@ -484,7 +495,7 @@ function drawW(){
     el.style.fontSize=el.textContent.length>16?'16px':el.textContent.length>13?'19px':el.textContent.length>10?'22px':'26px';
   }
   $('info').hidden=!!W.edit;$('pad').hidden=!W.edit;
-  $('ppi').hidden=S.tab!=='px';$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
+  $('swap').style.visibility=S.tab==='px'?'hidden':'';$('ppi').hidden=S.tab!=='px';$('presets').hidden=S.tab!=='temp';$('ppiv').textContent=S.ppi;
   $('rows').innerHTML=infoRows().map(c=>`<div>${c.map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}</div>`).join('');
   $('tip').textContent=W.tip||(S.tipped?'':'Tap either number to type it');
   if(W.edit){
@@ -640,7 +651,7 @@ const setSys=s=>{S.sys=s;S.fmt=0;S.err='';draw()};
 document.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>setSys(b.dataset.sys));
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;draw()});
 $('res').onclick=()=>{S.fmt++;draw()};
-$('fab').onclick=toWheels;$('back').onclick=toCalc;$('use').onclick=useInCalc;$('zero').onclick=zero;
+$('fab').onclick=toWheels;$('back').onclick=toCalc;$('use').onclick=useInCalc;$('zero').onclick=zero;$('swap').onclick=swap;
 
 // Fraction slider
 const tr=$('tr');
@@ -690,6 +701,7 @@ addEventListener('keydown',e=>{
     const x=/^[\d.]$/.test(k)?k:{Backspace:'back',Delete:'back',"'":'ft','"':'in','-':'neg'}[k];
     if(k==='ArrowRight'||k==='ArrowLeft'){const t=Object.keys(TABS);setTab(t[(t.indexOf(S.tab)+(k==='ArrowRight'?1:t.length-1))%t.length])}
     else if(low==='z'||k==='Escape')zero();
+    else if(low==='s')swap();
     else if(k==='Enter'&&W.edit&&!onButton)wkey('done');
     else if(x){if(!W.edit)edit(W.side);wkey(x)}
     else hit=false;
