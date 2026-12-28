@@ -104,12 +104,12 @@
   .ck-eq:active { opacity: 0.8; transform: scale(0.92); }
   .ck-tall { grid-row: span 2; height: 132px; }
 :root{color-scheme:dark}
-body{--soft:#b4b4ba;--w0:#1a1a1a;--w1:#2e2e2e;--w2:#3a3a3a;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--text);font-family:'Geist',system-ui,sans-serif;height:100dvh;overflow:hidden auto}
-body.theme-light{--soft:#4a4a4a;--w0:#c0c0bc;--w1:#d0d0cc;--w2:#dcdcd8;color-scheme:light}
+body{--soft:#b4b4ba;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--text);font-family:'Geist',system-ui,sans-serif;height:100dvh;overflow:hidden auto}
+body.theme-light{--soft:#4a4a4a;color-scheme:light}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
 /* iOS blurs the top edge of pages that can scroll, so only very short windows may */
 @media(min-height:568px){html,body{overflow:hidden}}
-body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-scheme:light}
+body.theme-gray{--soft:#1c469e;color-scheme:light}
 .theme-gray .ck:not(.ck-op),.theme-gray .presets button{color:#fff}
 .theme-gray .presets button{background:#5670a9}
 .theme-gray .ck-back{background:#1c469e}
@@ -123,6 +123,24 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
 .dots button{width:40px;height:44px;background:none;border:0;display:grid;place-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px #777}
 .dots .on i{outline:2px solid var(--mid);outline-offset:2px}
+#gear{color:var(--soft);width:44px;margin-right:-12px}#gear.on{color:var(--accent)}
+.set{flex:1;min-height:0;display:flex;flex-direction:column}
+.set-top{flex:none;display:flex;align-items:center;justify-content:space-between}
+.set h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.set-top button{width:44px;height:44px;margin-right:-12px;background:none;border:0;color:var(--text);display:grid;place-items:center}
+.set-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:8px;user-select:text;-webkit-user-select:text}
+.set details{border-top:1px solid var(--border);padding-bottom:4px}.set details:last-child{border-bottom:1px solid var(--border)}
+.set summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:16px;font-weight:600;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.set summary::-webkit-details-marker{display:none}
+.set summary::after{content:'';width:8px;height:8px;margin-right:6px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.set details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.set h2{font-size:13px;font-weight:600;color:var(--accent);margin:6px 0 4px}
+.set p{font-size:15px;line-height:1.5;margin-bottom:14px}.set a{color:inherit;text-underline-offset:3px}
+.set dl{display:grid;grid-template-columns:108px 1fr;gap:9px 10px;align-items:baseline;margin-bottom:18px;font-size:15px;line-height:1.35}
+.set dt{white-space:nowrap}
+.set kbd{display:inline-block;min-width:26px;padding:2px 6px;text-align:center;font:600 13px/1.4 'Geist',system-ui,sans-serif;border:1px solid var(--mid);border-radius:6px;background:var(--surface)}
+.set kbd+kbd{margin-left:4px}
+@media(hover:hover){.only-touch{display:none}}
 .show{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;padding-bottom:4px}
 .expr{font-size:16px;color:var(--soft);min-height:22px;max-height:66px;overflow:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:flex-end;flex:none}
 .res{background:none;border:0;color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -167,9 +185,13 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
 .pm{display:grid;gap:10px}
 .pm button{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:none;color:var(--accent);font-size:22px}
 .pm button:active{background:var(--accent);color:var(--bg)}
-.wh{width:85px;height:var(--wh,160px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wh{position:relative;width:85px;height:var(--wh,160px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .wh:active{cursor:grabbing}
-.wh svg{display:block;width:100%;height:100%}
+.wh canvas{position:relative;display:block;width:100%;height:100%}
+/* the slot the wheel sits in */
+.wh::before{content:'';position:absolute;inset:-3px 3px;border-radius:15px;background:#0c0c0e;box-shadow:inset 0 3px 6px #000,0 1px 0 #ffffff2e,0 0 0 1px #0006}
+.theme-light .wh::before{background:#77756f;box-shadow:inset 0 3px 7px #0009,0 1.5px 0 #fff,0 0 0 1px #0002}
+.theme-gray .wh::before{background:#33456f;box-shadow:inset 0 3px 7px #0b1a3d,0 1.5px 0 #fff9,0 0 0 1px #1c469e55}
 .mid{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:calc(var(--wh,160px)/2 + 5px)}
 .mid button{height:44px;width:52px;border:1px solid var(--mid);border-radius:8px;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:0}
 #swap{border-color:var(--accent);color:var(--accent);display:grid;place-items:center;transition:transform .2s}
@@ -197,6 +219,7 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
 .foot .fab{margin-top:4px}
 .use{justify-self:end;height:44px;background:none;border:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0}
 @media(max-height:700px){.sides{--wh:118px;margin-top:8px}.wr{margin-top:8px}.val{margin-top:4px;min-height:44px}.below{padding:6px 0}.bar{height:44px}.units>button,.sw{height:42px}.calc-keys{gap:6px}.frac{margin-top:6px;padding-top:0}.fab{height:42px}}
+@media(max-width:374px){.wh{width:70px}.wr{gap:3px}.mid button{width:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -204,7 +227,7 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
 <main class="app">
   <!-- .app's top padding keeps this bar below the blur iOS draws under the status bar -->
   <div class="bar"><span class="name">Calc<span>*</span>on</span>
-    <div class="dots"><button data-th="light" aria-label="Light theme"><i style="background:#fff"></i></button><button data-th="gray" aria-label="Gray theme"><i style="background:#9c9c9c"></i></button><button data-th="dark" aria-label="Dark theme"><i style="background:#0a0a0a"></i></button></div></div>
+    <div class="dots"><button data-th="light" aria-label="Light theme"><i style="background:#fff"></i></button><button data-th="gray" aria-label="Gray theme"><i style="background:#9c9c9c"></i></button><button data-th="dark" aria-label="Dark theme"><i style="background:#0a0a0a"></i></button><button id="gear" aria-label="Settings" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"></path></svg></button></div></div>
   <div id="calc" style="display:contents">
   <div class="show">
     <div class="expr" id="expr"></div>
@@ -237,6 +260,17 @@ body.theme-gray{--soft:#1c469e;--w0:#6b83b3;--w1:#a3afc8;--w2:#cdd0d6;color-sche
       <div class="info" id="rows"></div><div class="presets" id="presets"></div><p class="tip" id="tip"></p></div><div class="pad" id="pad"></div></div>
     <div class="foot"><span></span><button class="fab" id="back" aria-label="Back to calculator"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="22" height="22" rx="4" stroke="currentColor" stroke-width="2"/><rect x="5" y="5" width="16" height="5" rx="1.5" fill="currentColor" opacity="0.4"/><rect x="5" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="11" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="17" y="13" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="5" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="11" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/><rect x="17" y="17.5" width="4" height="2.5" rx="1" fill="currentColor"/></svg></button><button class="use" id="use">Use in calculator</button></div>
   </div>
+  <section class="set" id="set" aria-label="Settings" hidden>
+    <div class="set-top"><h1>Settings</h1><button id="setx" aria-label="Close settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+    <div class="set-scroll">
+      <details id="shorts"><summary>Keyboard Shortcuts</summary><p class="only-touch">These work with a keyboard, on a computer or an iPad.</p><div id="keylist"></div></details>
+      <details open><summary>Acknowledgements</summary>
+        <h2>Typeface</h2><p><a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> by The Geist Project Authors, used under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
+        <h2>Icons</h2><p>Settings gear from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor Icons</a>, used under the <a href="icons/PHOSPHOR-LICENSE.txt" target="_blank" rel="noopener">MIT License</a>.</p>
+        <h2>Calc*on</h2><p>Designed and built by <a href="https://github.com/christophcunningham" target="_blank" rel="noopener">C. Cunningham</a>. Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener">GNU GPL v3.0</a>. <a href="https://github.com/christophcunningham/calcon" target="_blank" rel="noopener">Source code</a>.</p>
+      </details>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
@@ -282,16 +316,18 @@ const F={
     [v=>num(v/U.m,3)+' m',v=>num(v/U.cm)+' cm',v=>num(v/U.mm,1)+' mm'],
     [v=>num(v/U.m**2)+' m²',v=>num(v/U.cm**2)+' cm²'],
     [v=>num(v/U.m**3,3)+' m³',v=>num(v/U.m**3*1000,1)+' L']]};
-const show=(r,sys=S.sys,i=0)=>{const l=F[sys][r.d];return l[i%l.length](r.v)};
+// r.u is the metric unit a length was typed in: show it in that one first
+const MET=['m','cm','mm'];
+const show=(r,sys=S.sys,i=0)=>{const l=F[sys][r.d];if(sys==='met'&&r.d===1&&r.u)i+=MET.indexOf(r.u);return l[i%l.length](r.v)};
 
 const empty=e=>!e.parts.length&&!e.n&&!e.f&&!e.fix;
 const lastU=e=>e.parts.length?e.parts[e.parts.length-1].u:null;
-// the unit a neighbouring bare number should borrow; results are shown in inches or meters
-const unitOf=e=>lastU(e)||(e.fix?.d===1?(S.sys==='imp'?'in':'m'):null);
+// the unit a neighbouring bare number should borrow; results borrow inches, or their metric unit
+const unitOf=e=>lastU(e)||(e.fix?.d===1?(S.sys==='imp'?'in':e.fix.u||'m'):null);
 const pv=p=>(parseFloat(p.n)||0)+p.f/32;
 function val(e){
   let r;
-  if(e.fix)r={v:e.fix.v+(e.fix.v<0?-1:1)*e.f/32,d:e.fix.d}; // slider adds to a result
+  if(e.fix)r={v:e.fix.v+(e.fix.v<0?-1:1)*e.f/32,d:e.fix.d,u:e.fix.u}; // slider adds to a result
   else if(e.parts.length){let v=e.parts.reduce((s,p)=>s+pv(p)*U[p.u],0);if(e.n||e.f)v+=pv(e)*U[NEXT[lastU(e)]];r={v,d:1}}
   else r={v:pv(e),d:0};
   if(e.neg)r.v=-r.v;
@@ -305,11 +341,13 @@ function ptxt(p,u){
 }
 function text(e,as){
   if(empty(e))return'';
-  let s=e.fix?show({v:e.fix.v+(e.fix.v<0?-1:1)*e.f/32,d:e.fix.d})+(as&&!e.fix.d?mark[as]||' '+as:''):e.parts.map(p=>ptxt(p,p.u)).join(' ');
+  let s=e.fix?show(val({...e,neg:false}))+(as&&!e.fix.d?mark[as]||' '+as:''):e.parts.map(p=>ptxt(p,p.u)).join(' ');
   if(!e.fix&&(e.n||e.f))s+=(s?' ':'')+ptxt(e,as);
   return(e.neg?'−':'')+s;
 }
 const base=()=>S.sys==='imp'?'ft':'m';
+// the metric unit used last in a sum
+const metricOf=list=>{for(let i=list.length;i--;){const u=lastU(list[i])||list[i].fix?.u;if(MET.includes(u))return u}};
 const NAME=['a plain number','a length','an area','a volume'];
 function calc(list,ops){
   const as={};let scale=null;
@@ -342,7 +380,7 @@ function calc(list,ops){
       while(j<ops.length&&ops[j]==='×'&&r.d<acc.d){r=go(r,'×',V[j+1]);j++}
     acc=go(acc,ops[k],r);k=j;
   }
-  return{r:{v:acc.v,d:acc.d},as,scale};
+  return{r:{v:acc.v,d:acc.d,u:acc.d===1?metricOf(list):undefined},as,scale};
 }
 // Value of the sum as typed so far. An unfinished part that can't be added yet
 // (the 8' of + 8' × 5') is left out until its other side arrives.
@@ -370,7 +408,14 @@ const A={
   unit(u){
     S.err='';const e=S.e;
     if(e.fix&&!e.fix.d)fold(e);
-    if(e.fix){if(!e.fix.d){e.fix={v:e.fix.v*U[u],d:1};S.done=false;S.prev=null}else if(S.done)S.err='This already has a unit. Tap it to change format.';return}
+    if(e.fix){
+      const d=e.fix.d,met=MET.includes(u);
+      if(!d){e.fix={v:e.fix.v*U[u],d:1,u:met?u:undefined};S.done=false;S.prev=null;return}
+      // it already has a unit, so show it in this one
+      const i=d===1?(u==='ft'?1:0):d===2?{ft:0,in:1,m:0,cm:1}[u]:{ft:0,m:0}[u];
+      if(i==null){S.err=`Can't show ${NAME[d]} in ${u.toUpperCase()}`;return}
+      if(d===1&&met)e.fix.u=u;
+      S.sys=met?'met':'imp';S.fmt=i;return}
     if(e.n||e.f){e.parts.push({n:e.n,f:e.f,u});e.n='';e.f=0}
     else if(e.parts.length)e.parts[e.parts.length-1].u=u;
     else S.err='Type a number first, then its unit';
@@ -413,7 +458,7 @@ const A={
   square(){const{t,o,scale}=S.prev;const e=t[scale];fold(e);
     const u=t.map(unitOf).find(Boolean)||base();
     S.mem.shift();
-    if(e.fix)e.fix={v:e.fix.v*U[u],d:1};else{e.parts=[{n:e.n,f:e.f,u}];e.n='';e.f=0}
+    if(e.fix)e.fix={v:e.fix.v*U[u],d:1,u:MET.includes(u)?u:undefined};else{e.parts=[{n:e.n,f:e.f,u}];e.n='';e.f=0}
     S.e=t.pop();S.terms=t;S.ops=o;S.done=false;S.prev=null;A.eq()},
 };
 const curF=()=>{const e=S.e;return!e.n&&!e.f&&lastU(e)==='in'?e.parts[e.parts.length-1].f:e.f};
@@ -487,6 +532,11 @@ function typed(){
   setV(typesFeet()?val(W.e).v:from(unit(W.edit),(W.e.neg?-1:1)*(parseFloat(W.e.n)||0)));
 }
 function edit(k){W.edit=k;W.side=k;W.e=blank();S.tipped=true;draw()}
+function setUnit(k,u){
+  if(isPx())S.units.px=[u,u];else S.units[S.tab][k==='l'?0:1]=u;
+  if(!isPx()&&W.edit===k&&!empty(W.e))typed(); // picking a unit while typing re-reads what was typed
+  draw();
+}
 function setTab(t){S.tab=t;W.edit='';W.side='l';W.tip='';draw()}
 function setPpi(p){
   const old=S.ppi;S.ppi=Math.max(1,Math.min(2400,p));
@@ -543,8 +593,9 @@ function drawW(){
 }
 
 /* ══ MOVING BETWEEN SCREENS ══ */
+const sentKey=r=>r.v+'/'+r.d;
 function toWheels(){
-  const x=live().r,key=JSON.stringify(x);
+  const x=live().r,key=sentKey(x);
   W.edit='';W.tip='';S.view='conv';
   // Send a value once, so going back and forth never overwrites the wheels.
   if(key!==W.sent&&x.v){
@@ -557,37 +608,71 @@ function toWheels(){
   draw();
 }
 function toCalc(){S.view='calc';W.edit='';draw()}
+let before='calc'; // the screen Settings was opened from
+function settings(){if(S.view==='set')S.view=before;else{before=S.view;S.view='set';wheels.l.stop();wheels.r.stop()}draw()}
 function useInCalc(){
   const len=S.tab==='length'||S.tab==='px',v=side(W.side);
   if(S.done)fresh();S.err='';
-  S.e={...blank(),fix:len?{v,d:1}:{v:to(unit(W.side),v),d:0}};
-  W.sent=JSON.stringify(live().r);
+  S.e={...blank(),fix:len?{v,d:1,u:{pin:'cm',pcm:'cm',px:'cm'}[unitKey('l')]||S.units.length[1]}:{v:to(unit(W.side),v),d:0}};
+  W.sent=sentKey(live().r);
   toCalc();
 }
 
 /* ══ WHEELS — drawing and spin physics ══ */
-const WHEEL={dark:{base:75,range:100},light:{base:195,range:-60},gray:{ink:'rgb(28,70,158)'}};
+const THEMES=['light','gray','dark'];
+/* Every pixel is a point on a real drum, lit from the upper left: knurled metal
+   with painted marks engraved into it. All sizes are in the wheel's own 85 × 160. */
+const METAL={dark:[112,113,118],light:[205,205,203],gray:[126,148,196]};
+const PAINT={dark:[237,227,62],light:[44,44,44],gray:[255,255,255]};
+// The surface at p around the drum and x across it: [tilt around, tilt across, brightness, painted]
+function knurl(p,x){
+  const ax=Math.abs(x);
+  if(ax>28){const d=ax-28;return[0,d<2?-Math.sign(x)*.9*(d<1?1:-1):0,d<1.6?.45:1]} // smooth rim
+  const u=(p+x)/5.5,v=(p-x)/5.5,a=u-Math.floor(u)-.5,b=v-Math.floor(v)-.5,A=Math.abs(a),B=Math.abs(b),k=.85;
+  if(Math.max(A,B)<.16)return[0,0,1]; // flat tip of a diamond
+  return A>B?[Math.sign(a)*k,Math.sign(a)*k,1.12-A*1.25]:[Math.sign(b)*k,-Math.sign(b)*k,1.12-B*1.25];
+}
+function surface(p,x){
+  const n=Math.round(p/11),d=p-n*11,big=n%4===0,w=big?2.75:2.15,l=(big?23:14)-w;
+  const dx=Math.abs(x)>l?x-Math.sign(x)*l:0,r=Math.hypot(dx,d);
+  if(r>=w)return knurl(p,x);
+  if(r>w-.9){const k=knurl(p,x); // sloped wall of the cut, lit or shaded by the way it faces
+    return[-d/r*.62+k[0]*.3,-dx/r*.62+k[1]*.3,d>0?.45+.6*Math.min(1,k[2]):.22]}
+  const s=Math.min(1,Math.max(0,(w+.35-Math.hypot(Math.max(0,Math.abs(x-.7)-l),d-1.5))/1.7)); // shadow of the upper edge
+  return[-d/w*.25,0,.14+.86*s*s*(3-2*s),1];
+}
+// Drawn lighter while spinning, then at full sharpness once it rests.
+function drawWheel(cv,off,sharp){
+  const theme=S.theme;
+  if(!sharp){if(cv.off===off&&cv.theme===theme)return;clearTimeout(cv.t);cv.t=setTimeout(()=>drawWheel(cv,off,true),90)}
+  cv.off=off;cv.theme=theme;
+  const W=85,H=160,q=sharp?Math.min(3,Math.max(2,devicePixelRatio||1)):1.6,w=Math.round(W*q),h=Math.round(H*q);
+  if(cv.width!==w){cv.width=w;cv.height=h}
+  const g=cv.getContext('2d'),im=g.createImageData(w,h),D=im.data,metal=METAL[theme],paint=PAINT[theme];
+  const [amb,glow]={dark:[.2,1],light:[.42,.3],gray:[.32,.6]}[theme];
+  const R=81,lx=-.3,ly=-.62,lz=.725,hl=Math.hypot(lx,ly,lz+1),hx=lx/hl,hy=ly/hl,hz=(lz+1)/hl;
+  for(let j=0;j<h;j++){
+    const y=(j+.5)/q-H/2,ay=Math.abs(y),sn=y/R;if(ay>78.5)continue;
+    const cs=Math.sqrt(1-sn*sn),p=Math.asin(sn)*R-off,edge=Math.min(1,cs*1.5);
+    const half=35.5-1.8*sn*sn-(ay>70?(1-Math.sqrt(1-((ay-70)/8.5)**2))*8:0); // slightly barrel-shaped, round shoulders
+    for(let i=0;i<w;i++){
+      const x=(i+.5)/q-W/2,ax=Math.abs(x),cov=Math.min(1,Math.max(0,(half-ax)*q+.5))*Math.min(1,(78.5-ay)*q);if(!cov)continue;
+      const [sa,sx,dep,mark]=surface(p,x),rim=Math.max(0,(ax-half+5)/5);
+      let nx=x/35.5*.22+Math.sign(x)*rim*rim*.75+sx,ny=sn+sa*cs,nz=cs-sa*sn;const n=Math.hypot(nx,ny,nz);nx/=n;ny/=n;nz/=n;
+      const dif=Math.max(0,(nx*lx+ny*ly+nz*lz+.2)/1.2),sp=Math.max(0,nx*hx+ny*hy+nz*hz)**26*.75*dep;
+      const lit=(amb+(1.16-amb)*dif)*dep*(.35+.65*edge),c=mark?paint:metal,a=sp*glow*(mark?60:190*edge),k=(j*w+i)*4;
+      D[k]=c[0]*lit+a;D[k+1]=c[1]*lit+a;D[k+2]=c[2]*lit+a;D[k+3]=cov*255;
+    }
+  }
+  g.putImageData(im,0,0);
+}
 const FAST_VEL=.15;
-const wheelSvg=k=>`<svg viewBox="0 0 85 160" preserveAspectRatio="none" aria-hidden="true"><defs>
-  <linearGradient id="body${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" style="stop-color:var(--w0)"/><stop offset="15%" style="stop-color:var(--w1)"/><stop offset="45%" style="stop-color:var(--w2)"/><stop offset="55%" style="stop-color:var(--w2)"/><stop offset="85%" style="stop-color:var(--w1)"/><stop offset="100%" style="stop-color:var(--w0)"/></linearGradient>
-  <clipPath id="clip${k}"><rect x="7" y="2" width="71" height="156" rx="20"/></clipPath>
-  <linearGradient id="fade${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="14%" stop-color="#fff"/><stop offset="86%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></linearGradient>
-  <mask id="mask${k}"><rect width="85" height="160" fill="url(#fade${k})"/></mask></defs>
-  <rect x="7" y="2" width="71" height="156" rx="20" fill="url(#body${k})"/>
-  <g class="ridges" clip-path="url(#clip${k})" mask="url(#mask${k})"></g>
-  <rect x="7" y="2" width="3" height="156" rx="1.5" fill="#aaa" opacity=".45" mask="url(#mask${k})"/>
-  <rect x="75" y="2" width="3" height="156" rx="1.5" fill="#777" opacity=".3" mask="url(#mask${k})"/></svg>`;
 const haptic=ms=>{if(navigator.vibrate)navigator.vibrate(ms)};
 const wheels={};
 function makeWheel(k){
-  const el=$('w'+k),RS=11,H=160;el.innerHTML=wheelSvg(k);
-  const g=el.querySelector('.ridges'),bars=Array.from({length:Math.ceil(H/RS)+3},()=>g.appendChild(document.createElementNS('http://www.w3.org/2000/svg','rect')));
+  const el=$('w'+k),RS=11,cv=el.appendChild(document.createElement('canvas'));
   let off=0,sub=0,vel=0,y=null,t=0,raf=0,scroll=0;
-  function paint(){
-    const o=((off%RS)+RS)%RS,c=WHEEL[S.theme];
-    bars.forEach((b,i)=>{const at=-RS+o+i*RS,z=Math.max(0,1-Math.abs(at-H/2)/(H/2)),h=Math.max(.5,z*4.5),s=Math.round(c.base+z*c.range);
-      for(const[a,x]of Object.entries({x:18.5,y:at-h/2,width:48,height:h,rx:h/2,fill:c.ink||`rgb(${s},${s},${s})`,'fill-opacity':.12+z*.55}))b.setAttribute(a,x)});
-  }
+  const paint=()=>{if(S.view==='conv')drawWheel(cv,off)};
   function roll(px,speed){
     const d=px*(S.tab==='px'?.25:.5);off+=d;sub+=d;
     const n=Math.trunc(sub/RS);
@@ -615,23 +700,26 @@ function makeWheel(k){
 }
 
 /* ══ DRAWING ══ */
+const recall=v=>{if(S.done)fresh();S.err='';S.e={...blank(),fix:{...v}};draw()};
 let memKey='';
 function drawMem(){
   const key=S.sys+JSON.stringify(S.mem),M=$('mem');if(key===memKey)return;memKey=key;M.replaceChildren();M.hidden=!S.mem.length;
   if(S.mem.length){const x=document.createElement('button');x.className='x';x.textContent='×';x.ariaLabel='Clear memory';x.onclick=()=>{S.mem=[];draw()};M.append(x)}
-  S.mem.forEach(v=>{const b=document.createElement('button');b.textContent=show(v);b.onclick=()=>{if(S.done)fresh();S.err='';S.e={...blank(),fix:{...v}};draw()};M.append(b)});
+  S.mem.forEach(v=>{const b=document.createElement('button');b.textContent=show(v);b.onclick=()=>recall(v);M.append(b)});
 }
 function draw(){
   document.body.className='theme-'+S.theme;
   document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===S.theme));
   $('calc').hidden=S.view!=='calc';$('conv').hidden=S.view!=='conv';
+  $('set').hidden=S.view!=='set';$('gear').classList.toggle('on',S.view==='set');$('gear').ariaExpanded=S.view==='set';
   wheels.l.paint();wheels.r.paint();save();
+  if(S.view==='set')return;
   if(S.view==='conv')return drawW();
   const c=live(),r=c.r,other=S.sys==='imp'?'met':'imp';
   $('expr').textContent=S.done?S.past:line([...S.terms,S.e],S.ops,c.as)||'\u00a0';
   const s=show(r,S.sys,S.fmt);$('res').textContent=s;
   $('res').style.fontSize=s.length>22?'20px':s.length>15?'30px':s.length>11?'38px':s.length>8?'46px':'52px';
-  let sub=r.d?show(r,other,r.d===1&&other==='met'&&Math.abs(r.v)<U.m?1:0):'';
+  let sub=r.d?show(r,other,r.d===1&&other==='met'&&!r.u&&Math.abs(r.v)<U.m?1:0):'';
   if(!r.d&&r.v%1&&S.sys==='imp')sub=inches(r.v).replace('"','');
   $('sub').textContent=sub;
   const m=$('msg');m.className='msg'+(S.err?' bad':'');m.textContent=S.err||c.wait||'';
@@ -659,13 +747,13 @@ function save(){
 function load(){
   let d;try{d=JSON.parse(localStorage.getItem(STORE))}catch{}
   if(!d||typeof d!=='object')return;
-  if(WHEEL[d.theme])S.theme=d.theme;
+  if(THEMES.includes(d.theme))S.theme=d.theme;
   if(KEYS[d.sys])S.sys=d.sys;
   if(TABS[d.tab])S.tab=d.tab;
   if(d.ppi>=1&&d.ppi<=2400)S.ppi=Math.round(d.ppi);
   S.tipped=!!d.tipped;
   for(const t in TABS){const[l,r]=d.units?.[t]||[];if(TABS[t].l.includes(l)&&TABS[t].r.includes(r))S.units[t]=[l,r]}
-  if(Array.isArray(d.mem))S.mem=d.mem.filter(m=>m&&Number.isFinite(m.v)&&[0,1,2,3].includes(m.d)).slice(0,8);
+  if(Array.isArray(d.mem))S.mem=d.mem.filter(m=>m&&Number.isFinite(m.v)&&[0,1,2,3].includes(m.d)).slice(0,8).map(m=>({v:m.v,d:m.d,u:MET.includes(m.u)?m.u:undefined}));
 }
 
 /* ══ WIRING ══ */
@@ -705,15 +793,14 @@ $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;haptic(8);i
 for(const k of['l','r']){
   makeWheel(k);
   $('v'+k).onclick=()=>edit(k);
-  $('sw'+k).onclick=e=>{const u=e.target.dataset.u;if(!u)return;S.units[S.tab][k==='l'?0:1]=u;
-    if(W.edit===k&&!empty(W.e))typed(); // picking a unit while typing re-reads what was typed
-    draw()};
+  $('sw'+k).onclick=e=>{const u=e.target.dataset.u;if(u)setUnit(k,u)};
 }
 document.querySelectorAll('[data-pm]').forEach(b=>hold(b,()=>turn(b.dataset.pm[0],+b.dataset.pm.slice(1),0)));
-$('pxu').onclick=e=>{const u=e.target.dataset.pxu;if(u){S.units.px=[u,u];draw()}};
+$('pxu').onclick=e=>{const u=e.target.dataset.pxu;if(u)setUnit('l',u)};
 const PPI=[72,96,100,150,180,200,240,300,360,400,600];
-hold($('ppim'),()=>setPpi(PPI.filter(p=>p<S.ppi).pop()??S.ppi-1),()=>setPpi(S.ppi-1));
-hold($('ppip'),()=>setPpi(PPI.find(p=>p>S.ppi)??S.ppi+1),()=>setPpi(S.ppi+1));
+const ppiDown=()=>setPpi(PPI.filter(p=>p<S.ppi).pop()??S.ppi-1),ppiUp=()=>setPpi(PPI.find(p=>p>S.ppi)??S.ppi+1);
+hold($('ppim'),ppiDown,()=>setPpi(S.ppi-1));
+hold($('ppip'),ppiUp,()=>setPpi(S.ppi+1));
 $('presets').innerHTML=[['Air',[['chilly',41],['fall',50],['room',68],['summer',77]]],['Ref',[['freeze',32],['boil',212],['body',98.6],['fever',103]]],['Cook',[['fish',140],['meat',160],['bake',350],['hot bake',400]]]]
   .map(([n,l])=>`<div><b>${n}</b>${l.map(([t,f])=>`<button data-f="${f}">${t}</button>`).join('')}</div>`).join('');
 $('presets').onclick=e=>{const f=e.target.dataset.f;if(f){W.v.temp=+f;W.side='l';draw()}};
@@ -722,24 +809,47 @@ $('conv').addEventListener('pointerdown',e=>{if(!e.target.closest('.wh')){wheels
 // A clicked key must not keep focus, or Enter would press it again.
 document.addEventListener('click',e=>{if(e.detail)document.activeElement?.blur?.()});
 
-/* ══ KEYBOARD ══ */
+/* ══ KEYBOARD — the README has the same list ══ */
+const HELP=[
+  ['Anywhere',[['Shift C','Calculator or converter'],['W','Next theme'],[', ?','Settings'],['Ctrl/⌘ C','Copy the number']]],
+  ['Calculator',[['0–9 .','Numbers'],['+ =','Plus'],['-','Minus'],['X *','Multiply'],['/','Divide'],['%','Percent'],['Enter','Equals'],
+    ["' \"",'Feet, inches'],['U','Add a unit; press again for the next one'],['[ ]','Fraction down or up 1/32'],['F','Change how the result is shown'],['A','Make it an area, when offered'],
+    ['I M','Imperial, metric'],['R','Recall the last result; press again for older ones'],['Backspace','Delete last digit'],['C Z Esc','Clear all, keeping memory']]],
+  ['Converter',[['← →','Previous or next tab'],['↑ ↓','Turn the wheel you used last'],['Shift ↑ ↓','Turn it in bigger steps'],['L R','Type into the left or right side'],['0–9 .','Type into the side you used last'],
+    ["' \"",'Feet, inches (Length)'],['-','Plus or minus (Temp)'],['U','Next unit for that side'],['[ ]','PPI down or up (Pixels)'],['S','Swap'],['Enter','Finish typing; press again to use it in the calculator'],['Backspace','Delete last digit'],['C Z Esc','Zero']]],
+  ['Settings',[['Esc','Close']]],
+];
+$('keylist').innerHTML=HELP.map(([t,l])=>`<h2>${t}</h2><dl>${l.map(([k,d])=>`<dt>${k.split(' ').map(x=>`<kbd>${x}</kbd>`).join('')}</dt><dd>${d}</dd>`).join('')}</dl>`).join('');
+$('shorts').open=matchMedia('(hover:hover)').matches;
+$('gear').onclick=$('setx').onclick=settings;
+const after=(list,x)=>list[(list.indexOf(x)+1)%list.length];
+let old=-1; // how far back R has gone
 addEventListener('keydown',e=>{
   const k=e.key,low=k.toLowerCase(),conv=S.view==='conv';
   if((e.metaKey||e.ctrlKey)&&low==='c'){
-    if(!conv&&!String(getSelection())){const r=live().r;navigator.clipboard?.writeText(r.d?$('res').textContent:$('res').textContent.replace(/,/g,''))}
+    if(S.view==='set'||String(getSelection()))return;
+    if(conv)navigator.clipboard?.writeText($('v'+W.side).textContent);
+    else{const r=live().r;navigator.clipboard?.writeText(r.d?$('res').textContent:$('res').textContent.replace(/,/g,''))}
     return;
   }
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const onButton=document.activeElement?.tagName==='BUTTON';
   let hit=true;
-  if(low==='w'){const t=['light','gray','dark'];S.theme=t[(t.indexOf(S.theme)+1)%3];draw()}
-  else if(low==='c')conv?toCalc():toWheels();
+  if(low!=='r')old=-1;
+  if(low==='w'){S.theme=THEMES[(THEMES.indexOf(S.theme)+1)%3];draw()}
+  else if(k===','||k==='?')settings();
+  else if(S.view==='set'){if(k==='Escape')settings();else hit=false}
+  else if(low==='c'&&e.shiftKey)conv?toCalc():toWheels();
   else if(conv){
     const x=/^[\d.]$/.test(k)?k:{Backspace:'back',Delete:'back',"'":'ft','"':'in','-':'neg'}[k];
     if(k==='ArrowRight'||k==='ArrowLeft'){const t=Object.keys(TABS);setTab(t[(t.indexOf(S.tab)+(k==='ArrowRight'?1:t.length-1))%t.length])}
-    else if(low==='z'||k==='Escape')zero();
+    else if(low==='c'||low==='z'||k==='Escape')zero();
     else if(low==='s')swap();
-    else if(k==='Enter'&&W.edit&&!onButton)wkey('done');
+    else if(k==='Enter'&&!onButton)W.edit?wkey('done'):useInCalc();
+    else if(k==='ArrowUp'||k==='ArrowDown')turn(W.side,k==='ArrowUp'?1:-1,e.shiftKey?2:0);
+    else if(low==='l'||low==='r')edit(low);
+    else if(low==='u')setUnit(W.side,after(tab()[W.side],unitKey(W.side)));
+    else if(isPx()&&(k==='['||k===']'))k==='['?ppiDown():ppiUp();
     else if(x){if(!W.edit)edit(W.side);wkey(x)}
     else hit=false;
   }else{
@@ -748,10 +858,15 @@ addEventListener('keydown',e=>{
     else if(op)act('op',op);
     else if(k==='Enter'&&!onButton)act('eq');
     else if(k==='Backspace'||k==='Delete')act('back');
-    else if(low==='z'||k==='Escape')act('clear');
+    else if(low==='c'||low==='z'||k==='Escape')act('clear');
     else if(k==='%')act('pct');
     else if(k==="'"||k==='"')act('unit',k==="'"?'ft':'in');
     else if(low==='i'||low==='m')setSys(low==='i'?'imp':'met');
+    else if(low==='u'){const x=S.e;if(x.fix?.d){S.fmt++;draw()}else act('unit',after(S.sys==='imp'?['in','ft']:['cm','mm','m'],x.n||x.f?null:lastU(x)))}
+    else if(low==='f'){S.fmt++;draw()}
+    else if(low==='a'){if(S.done&&S.prev?.scale!=null)act('square')}
+    else if(low==='r'){if(S.mem.length)recall(S.mem[old=(old+1)%S.mem.length])}
+    else if(k==='['||k===']'){if(S.sys==='imp')setFrac(curF()+(k===']'?1:-1))}
     else hit=false;
   }
   if(hit)e.preventDefault();

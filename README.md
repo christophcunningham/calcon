@@ -27,6 +27,7 @@ A running total calculator that understands feet, inches and metric. Add up meas
 - **Area and volume** — `12 FT 6 IN × 10 FT` gives 125 sq ft; multiply by a height for cubic feet
 - **Adding rooms** — `12 FT × 10 FT + 8 FT × 5 FT` gives 160 sq ft
 - **IMP / MET** — converts the result in place, with the other system always shown underneath
+- **Metric stays in the unit you typed** — `244 CM` shows 244 cm. Press M, CM or MM on a result to see it in that unit, or FT / IN in Imperial
 - **Tap the result** to change its format: 194 1/2" → 16' 2 1/2" → 16.21 ft
 - Fraction slider in 1/32" steps, which also adds to a finished result
 - Memory bank — the last 8 results, with their units; tap to recall
@@ -46,6 +47,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 
 **Design**
 - Three color themes: Light, Gray (blueprint blue) and Dark
+- Settings page (the gear) with keyboard shortcuts and acknowledgements
 - Remembers your theme, units and memory bank on your device
 - Opens with no signal — after one visit online, the app is saved on your device and updates itself when you're back in range
 - One HTML page, a font and a small offline helper — no framework, no build step
@@ -58,36 +60,46 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 ### Anywhere
 | Key | Action |
 |-----|--------|
-| `C` | Toggle between Calculator and Converter |
+| `Shift + C` | Toggle between Calculator and Converter |
 | `W` | Cycle themes: Light, Gray, Dark |
-
-### Converter
-| Key | Action |
-|-----|--------|
-| `→` / `←` | Next / previous converter |
-| `0–9`, `.` | Type into the side you used last |
-| `'` / `"` | Feet / inches (Length) |
-| `-` | Plus or minus (Temp) |
-| `Backspace` | Delete last digit |
-| `Enter` | Done typing |
-| `S` | Swap sides, or width and height on Pixels |
-| `Z` or `Esc` | Zero both wheels |
+| `,` or `?` | Open or close Settings (`Esc` also closes it) |
+| `Cmd/Ctrl + C` | Copy the result, or the side you used last |
 
 ### Calculator
 | Key | Action |
 |-----|--------|
 | `0–9`, `.` | Number input |
-| `'` / `"` | Feet / inches |
-| `-` | Minus |
 | `=` or `+` | Plus |
+| `-` | Minus |
 | `X` or `*` | Multiply |
 | `/` | Divide |
-| `Enter` | Equals |
-| `Backspace` or `Delete` | Delete last digit |
-| `Z` or `Esc` | Clear all (memory is kept) |
 | `%` | Percent |
+| `Enter` | Equals |
+| `'` / `"` | Feet / inches |
+| `U` | Add a unit; press again for the next one (IN, FT or CM, MM, M) |
+| `[` / `]` | Fraction down / up 1/32" |
+| `F` | Change how the result is shown |
+| `A` | Make the result an area, when offered |
 | `I` / `M` | Switch to Imperial / Metric |
-| `Cmd/Ctrl + C` | Copy current result |
+| `R` | Recall the last result; press again for older ones |
+| `Backspace` or `Delete` | Delete last digit |
+| `C`, `Z` or `Esc` | Clear all (memory is kept) |
+
+### Converter
+| Key | Action |
+|-----|--------|
+| `←` / `→` | Previous / next converter |
+| `↑` / `↓` | Turn the wheel you used last (`Shift` for bigger steps) |
+| `L` / `R` | Type into the left / right side |
+| `0–9`, `.` | Type into the side you used last |
+| `'` / `"` | Feet / inches (Length) |
+| `-` | Plus or minus (Temp) |
+| `U` | Next unit for that side |
+| `[` / `]` | PPI down / up (Pixels) |
+| `S` | Swap sides, or width and height on Pixels |
+| `Enter` | Finish typing; press again to use it in the calculator |
+| `Backspace` | Delete last digit |
+| `C`, `Z` or `Esc` | Zero both wheels |
 
 ---
 
@@ -111,7 +123,8 @@ Open it once from the home screen icon while you have signal. After that it work
 - Vanilla JS — no framework
 - [Geist](https://fonts.google.com/specimen/Geist), bundled in `fonts/` under the SIL Open Font License
 - Service worker (`sw.js`) for offline use
-- SVG scroll wheels with physics-based ridge animation
+- Scroll wheels drawn on canvas: a knurled metal drum with engraved marks, lit per pixel, with spin physics
+- Settings gear from [Phosphor Icons](https://phosphoricons.com), under the MIT License (`icons/`)
 - Vibration API for haptic feedback on supported devices (Android Chrome)
 
 ---
