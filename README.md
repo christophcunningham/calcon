@@ -7,6 +7,7 @@ A running total calculator that understands feet, inches and metric. Add up meas
 <p align="center">
   <img src="assets/calc-dark.PNG" width="30%" />
   <img src="assets/calc-light.PNG" width="30%" />
+  <img src="assets/calc-gray.PNG" width="30%" />
 </p>
 
 <p align="center">
@@ -44,7 +45,7 @@ A running total calculator that understands feet, inches and metric. Add up meas
 Conversions are exact. **≈** means an inch fraction was rounded to the nearest 1/32".
 
 **Design**
-- Light and Dark color modes
+- Three color themes: Light, Gray (blueprint blue) and Dark
 - Remembers your theme, units and memory bank on your device
 - A single HTML file — no server, no framework
 - Responsive — full width on mobile, centered column on desktop
@@ -57,7 +58,7 @@ Conversions are exact. **≈** means an inch fraction was rounded to the nearest
 | Key | Action |
 |-----|--------|
 | `C` | Toggle between Calculator and Converter |
-| `W` | Switch between Light and Dark |
+| `W` | Cycle themes: Light, Gray, Dark |
 
 ### Converter
 | Key | Action |
